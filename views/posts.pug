@@ -27,7 +27,7 @@ html(lang="ja" data-bs-theme=currentTheme)
             else
               i.bi.bi-moon-stars-fill
           a.btn.btn-outline-danger(href="/logout") ログアウト
-    div.my-5.pt-4
+    div.my-5.pt-4(style="padding-bottom: 200px;")
       each post in posts
         - const isDeletable = (user === post.postedBy || user === 'admin')
         div.card.my-3(class=(user === post.postedBy ? 'border-primary' : ''))
