@@ -62,4 +62,14 @@ html(lang="ja" data-bs-theme=currentTheme)
       integrity="sha384-geWF76RCwLtnZ8qwWowPQNguL3RmwHVBC9FhGdlKrxdiJJigb/j/68SIy3Te4Bkz"
       crossorigin="anonymous"
     )
-    script(src="nn-chat.js")
+    script.
+      const formElement = document.forms['message-form'];
+      if (formElement) {
+        const textareaElement = formElement.elements['content'];
+        textareaElement.addEventListener('keydown', (event) => {
+          if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') {
+            event.preventDefault();
+            formElement.submit();
+          }
+        });
+      }
