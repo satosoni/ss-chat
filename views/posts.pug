@@ -49,7 +49,7 @@ html(lang="ja" data-bs-theme=currentTheme)
             small 投稿日時: #{post.createdAt}
     div.fixed-bottom.bg-body-tertiary.p-3.border-top
       div.container
-        form(method="post" action="/posts")
+        form(method="post" action="/posts" name="message-form")
           input(type="hidden" name="oneTimeToken" value=oneTimeToken)
           div.mb-3
             textarea.form-control(name="content" rows="3" placeholder="メッセージを入力...")
@@ -62,3 +62,4 @@ html(lang="ja" data-bs-theme=currentTheme)
       integrity="sha384-geWF76RCwLtnZ8qwWowPQNguL3RmwHVBC9FhGdlKrxdiJJigb/j/68SIy3Te4Bkz"
       crossorigin="anonymous"
     )
+    script(src="nn-chat.js")
